@@ -23,5 +23,6 @@
 - 新增 `docs/intro`、`docs/user-guide`、`docs/dev-guide`（三视角）与 `ROADMAP.md`
 
 ## [Unreleased]
+- 许可证改为 Apache 2.0（原 CC BY 4.0）：LICENSE 与 README 许可行同步
 
 - 初始化仓骨架（README、CHANGELOG、LICENSE）
