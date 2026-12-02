@@ -1,7 +1,7 @@
 import type { Workspace } from '../../src/models/workspace'
 
 // 工作区名与描述源自 quanttide-profile-of-creative-work 的 quanttide-founder/urban-romance/README.md
-// 漫画页源自 quanttide-context-of-creative-work 的 profile/panels/（原始分格，只换载体、字节一致）
+// 漫画页源自 quanttide-comic-of-founder 的 1_咖啡厅重逢/3_定稿/、2_雨夜未眠/3_定稿/（原始分格，只换载体、字节一致）
 const workspace: Workspace = {
   name: 'urban-romance',
   tenant: 'quanttide-founder',
