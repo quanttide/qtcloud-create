@@ -8,6 +8,8 @@
 
 ---
 
+- 新增 `src/provider`（Go，纯标准库）：租户 → 类别 → 创意三级内容 API 与上传通道（`PUT /creatives/{name}`），内存/本地文件两种存储后端，`cmd/seed` 批量上传
+- Lite 接上 provider：构建期 `VITE_API_BASE` 取数，取不到退回静态载荷；契约改名 Unit → Creative，接口路径 `/creatives`
 - Lite 下架原始漫画、改放交付单元的关键信息：租户 → 类别 → 交付单元三级，量潮科技 / 量潮课堂 / 编程课宣传片（立意、受众、结构、验收、篇目），全文不上树
 - Lite 改名「量潮创意云」并删掉页尾文字提示：顶栏与 `<title>` 同步，`pages/About.tsx` 移除
 

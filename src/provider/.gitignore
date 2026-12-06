@@ -1,0 +1,9 @@
+# Binaries
+*.exe
+*.test
+*.out
+/bin/
+/tmp/
+
+# Local data files（local 后端的落盘目录）
+/data/

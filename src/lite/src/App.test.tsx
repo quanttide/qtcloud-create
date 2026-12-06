@@ -5,7 +5,7 @@ import App from './App'
 
 // 冒烟：单页直出交付单元的文档。白屏（坏 import、渲染期崩溃、内容定位失败）会在这里失败
 describe('单页展示', () => {
-  it('顶栏标题、类别与交付单元', () => {
+  it('顶栏标题、类别与创意', () => {
     window.history.pushState({}, '', '/')
     render(<App />)
     expect(screen.getByRole('heading', { name: '量潮创意云' })).toBeInTheDocument()

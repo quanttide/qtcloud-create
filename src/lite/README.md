@@ -21,7 +21,7 @@ data/units/              # 交付单元载荷（一文件一单元，documents �
 src/
 ├── models/tenant.ts     # 租户契约：创意项目属于谁
 ├── models/category.ts   # 类别契约：租户下的业务类别（qtclass）
-├── models/unit.ts       # 交付单元契约（含 Document / Section）
+├── models/creative.ts       # 交付单元契约（含 Document / Section）
 ├── pages/Unit.tsx       # 单页：单元下的文档全文直排（页尾无文字提示）
 ├── components/AppBar.tsx
 └── routes.ts            # 路由路径的唯一来源：只有根路径
@@ -29,9 +29,11 @@ src/
 
 ## 数据面
 
-三级：**租户 → 类别 → 交付单元**。单元下按文档分篇（创意简报、导演阐述），一篇文档 = 一串带标题的段，段内是段落或条目。
+三级：**租户 → 类别 → 创意**（一条片子就是一条 creative）。一条创意下按文档分篇（创意简报、导演阐述），一篇文档 = 一串带标题的段，段内是段落或条目。
 
-契约静态先行：页面只认 `models/` 的形状，数据源当前为仓内静态载荷；provider 接通后换数据源，页面不动。不设发布态——目录即语义，磁盘上没有目录，界面上就不出现（`docs/dev-guide` 原则 2）。
+契约静态先行：页面只认 `models/` 的形状。数据源已接上 provider（同仓 `src/provider`）：构建期设置 `VITE_API_BASE` 即从服务端取 `creatives`、`categories`，未设置或取数失败则退回仓内静态载荷，页面不白屏、不改契约。不设发布态——目录即语义，磁盘上没有目录，界面上就不出现（`docs/dev-guide` 原则 2）。
+
+内容上传一律经 provider（`src/provider` 的 `PUT /creatives/{name}`，`cmd/seed` 批量推送），Lite 只读。
 
 文字照抄事实源：文档的正本是领域档案仓里该单元目录下的两篇 md，这里按段抄成载荷（段落进 `paragraphs`，条目进 `items`，段标题进 `heading`）。代价是同一段文字存两处，改字必须两边一起改——这是只换载体的代价，不是待办。
 

@@ -1,8 +1,8 @@
-import type { Unit } from '../../src/models/unit'
+import type { Creative } from '../../src/models/creative'
 
 // 编程课宣传片的交付单元。文字与 profile 仓的 quanttide-tech/qtclass/vibe-coding/ 下
 // brief.md、treatment.md 一致（内容不改写，只换载体）
-const unit: Unit = {
+const creative: Creative = {
   name: 'vibe-coding',
   category: 'qtclass',
   title: '编程课宣传片',
@@ -76,4 +76,4 @@ const unit: Unit = {
   ],
 }
 
-export default unit
+export default creative
