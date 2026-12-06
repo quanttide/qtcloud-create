@@ -1,0 +1,16 @@
+[package]
+name = "qtcloud-create-cli"
+version = "0.1.0-alpha.1"
+edition = "2021"
+description = "量潮创意云的命令行：读写内容服务的租户 / 类别 / 创意"
+license = "Apache-2.0"
+repository = "https://github.com/quanttide/qtcloud-create"
+
+[[bin]]
+name = "qtcloud-create"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }

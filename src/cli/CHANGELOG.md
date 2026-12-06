@@ -1,0 +1,10 @@
+# CHANGELOG
+
+## [0.1.0-alpha.1] - 2026-12-06
+
+### Added
+
+- 初始化 `src/cli`：`qtcloud-create` 命令，`api` 子命令提供 list / get / put / delete 四个动作
+- 接入 provider：三条资源路径 `tenants` / `categories` / `creatives`，基址由 `QTCLOUD_CREATE_API_BASE` 或 `--base` 给定，默认本机 `:8080`
+- 上传与 provider 的 `cmd/seed` 等价：`PUT /{resource}/{name}` 覆盖写，名字以命令参数为准，打印服务端保存后的实体
+- 退出码：0 跑通、1 请求失败、2 用法或输入错
