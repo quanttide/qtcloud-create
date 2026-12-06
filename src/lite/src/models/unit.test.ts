@@ -9,6 +9,10 @@ describe('交付单元契约与内容', () => {
         category: 'qtclass',
         title: '编程课宣传片',
         description: '示例',
+        idea: '示例立意',
+        audience: '示例受众',
+        outline: ['一段'],
+        acceptance: ['一条'],
         documents: [],
       },
       '/data/units/mismatch.ts': {
@@ -16,28 +20,30 @@ describe('交付单元契约与内容', () => {
         category: 'qtclass',
         title: '对不上号',
         description: '文件名与 name 不一致',
+        idea: '示例',
+        audience: '示例',
+        outline: [],
+        acceptance: [],
         documents: [],
       },
     }
     expect(selectUnits(sample).map((unit) => unit.name)).toEqual(['vibe-coding'])
   })
 
-  it('编程课单元在 qtclass 类别下，含简报与阐述两篇', () => {
+  it('编程课单元在 qtclass 类别下，篇目只有名称', () => {
     expect(units.map((unit) => unit.name)).toEqual(['vibe-coding'])
     const unit = getUnit('qtclass', 'vibe-coding')
     expect(unit?.title).toBe('编程课宣传片')
-    expect(unit?.documents.map((doc) => doc.name)).toEqual(['brief', 'treatment'])
+    expect(unit?.documents.map((doc) => doc.title)).toEqual(['创意简报', '导演阐述'])
     expect(unitsOf('qtclass')).toHaveLength(1)
   })
 
-  it('每篇文档都有段，段落或条目至少一项', () => {
+  it('关键项齐全：立意、受众、结构、验收都不空', () => {
     for (const unit of units) {
-      for (const doc of unit.documents) {
-        expect(doc.sections.length).toBeGreaterThan(0)
-        for (const section of doc.sections) {
-          expect(section.paragraphs ?? section.items).toBeTruthy()
-        }
-      }
+      expect(unit.idea.length).toBeGreaterThan(0)
+      expect(unit.audience.length).toBeGreaterThan(0)
+      expect(unit.outline.length).toBeGreaterThan(0)
+      expect(unit.acceptance.length).toBeGreaterThan(0)
     }
   })
 })

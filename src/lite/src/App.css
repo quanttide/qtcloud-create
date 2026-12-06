@@ -39,7 +39,7 @@
   flex: 1;
 }
 
-/* 展示页：交付单元的文档竖排直出 */
+/* 展示页：交付单元的关键信息一屏看完 */
 .unit {
   padding-top: 0.9rem;
   max-width: 44rem;
@@ -65,48 +65,54 @@
   line-height: 1.6;
 }
 
-.unitDoc {
-  margin: 1.6rem 0 0;
-  padding: 1rem 1.1rem 1.2rem;
+/* 卡片：一句话立意 + 受众 */
+.unitCard {
+  margin: 1.1rem 0 0;
+  padding: 1rem 1.1rem;
   background: var(--card);
   border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
   border-radius: 12px;
 }
 
-.unitDocTitle {
+.unitCardHead {
   margin: 0;
-  font-size: 1.12rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
-.unitSection {
-  margin: 1rem 0 0;
+.unitAudience {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 
-.unitSectionHead {
+.unitBlock {
+  margin: 1.4rem 0 0;
+}
+
+.unitBlockHead {
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
   color: var(--ink-soft);
   font-weight: 600;
 }
 
-.unitSection p {
-  margin: 0.45rem 0 0;
-  line-height: 1.75;
-  font-size: 0.98rem;
-}
-
-.unitSection ul,
-.unitSection ol {
-  margin: 0.3rem 0 0;
+.unitBlock ol,
+.unitBlock ul {
+  margin: 0;
   padding-left: 1.3rem;
 }
 
-.unitSection li {
+.unitBlock li {
   margin: 0.35rem 0;
   line-height: 1.7;
   font-size: 0.98rem;
+}
+
+.unitDocs li {
+  color: var(--ink);
 }
 
 .liteEmpty {

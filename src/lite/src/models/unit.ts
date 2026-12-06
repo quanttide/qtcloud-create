@@ -1,23 +1,11 @@
-// 交付单元契约：一个单元 = 一次可交付的产物（如编程课宣传片），单元下按文档分篇（brief / treatment）
-// 静态数据先行，页面只认本形状；文本照抄事实源，只换载体不改写
+// 交付单元契约：一个单元 = 一次可交付的产物（如编程课宣传片）
+// 只装团队组织创意工作时要看的关键信息；全文留在档案仓，不上树
 
-// 文档内的一段：段标题 + 段落或条目
-export interface Section {
-  // 段标题，如「一句话立意」
-  heading: string
-  // 段落逐段渲染
-  paragraphs?: string[]
-  // 条目逐条渲染；ordered 为真时按序编号
-  items?: string[]
-  ordered?: boolean
-}
-
-export interface Document {
-  // 文档名，与事实源同名（brief / treatment），兼可读路径
+export interface DocumentRef {
+  // 文档名，与档案仓里的文件名同名（brief / treatment）
   name: string
   // 文档中文名，如「创意简报」
   title: string
-  sections: Section[]
 }
 
 export interface Unit {
@@ -26,9 +14,18 @@ export interface Unit {
   // 所属类别名，与磁盘二级目录同名
   category: string
   title: string
+  // 一句话交代这个单元是什么
   description: string
-  // 单元内的文档，按阅读顺序排列
-  documents: Document[]
+  // 一句话立意：这件东西要做到什么
+  idea: string
+  // 给谁看
+  audience: string
+  // 结构：按序的分段名，也能当进度清单
+  outline: string[]
+  // 验收：怎样算成了
+  acceptance: string[]
+  // 篇目：单元下有哪些文档，只列名称不上正文
+  documents: DocumentRef[]
 }
 
 // 载荷键 = data/units/<name>.ts；文件名与 name 对不上的载荷不入库
