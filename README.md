@@ -6,7 +6,7 @@
 
 | 路径 | 说明 |
 |------|------|
-| `src/studio` | 工作台界面（初始化骨架）：租户 → 工作区 → 素材/资源三级浏览 |
+| `src/studio` | 操作台（Flutter）：一条创意的左编辑右预览，点提交写回内容服务 |
 | `src/lite` | Lite 只读展示站（按 qtclass `src/lite` 惯例）：团队组织创意工作时一屏看一条创意的关键信息（租户 → 类别 → 创意），无层级导航 |
 | `src/provider` | 内容服务端（Go）：租户 → 类别 → 创意三级内容的读接口与上传通道，Lite 由它取数 |
 | `src/cli` | 命令行（Rust）：对着 provider 做 list / get / put / delete，改内容走这条路 |
