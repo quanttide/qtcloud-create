@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.1.0-alpha.2] - 2026-12-06
+
+### Added
+
+- 对象存储后端（`QTCLOUD_CREATE_STORE=oss`）：内容落 OSS 桶 `qtcloud-create-provider`，`tenants.json` / `categories.json` / `creatives.json` 各一个对象；容器回收数据仍在
+- `cmd/seed-oss`：把 `seed/` 直接装进内容桶，部署流水线用它装内容，不过 HTTP
+- 部署管线 `deploy-provider.yml`（`provider/*` tag → 镜像推 ACR → terraform apply 到 FC 3.0 → 装内容）与 `manifests/terraform`（FC 函数、HTTP 触发器、RAM 角色、内容桶）
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 ### Added

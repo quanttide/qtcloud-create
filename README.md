@@ -14,6 +14,8 @@
 | `.github/workflows/deploy-lite.yml` | 发布 Lite：`lite/*` tag → 构建 → OSS 桶 `qtcloud-create-lite` → CDN `lite.create.cloud.quanttide.com` |
 | `.github/workflows/deploy-site.yml` | 发布主页：`site/*` tag → 构建 → OSS 桶 `qtcloud-create-site` → CDN `create.cloud.quanttide.com`（主域） |
 | `.github/workflows/deploy-studio.yml` | 发布操作台：`studio/*` tag → Flutter Web 构建 → OSS 桶 `qtcloud-create-studio` → CDN `studio.create.cloud.quanttide.com` |
+| `.github/workflows/deploy-provider.yml` | 发布内容服务：`provider/*` tag → 镜像推 ACR → Terraform 部署 FC → 装内容进桶 |
+| `.github/workflows/build-cli.yml` | 发布命令行：`cli/*` tag → 三平台构建 → 二进制挂 GitHub Release |
 | `scripts/configure-lite-cdn.sh` | Lite 站点基础设施一次性配置（CDN 域名、私有回源三件套、证书、DNS），幂等可重跑 |
 | `scripts/configure-site-cdn.sh` | 站点（产品主页）的同款配置 |
 | `scripts/configure-studio-cdn.sh` | 操作台（Flutter Web）的同款配置 |

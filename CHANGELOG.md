@@ -8,6 +8,8 @@
 
 ---
 
+- provider 补对象存储后端与 `cmd/seed-oss`，新增 `deploy-provider.yml` 与 `manifests/terraform`（FC 3.0 + 内容桶 + RAM 角色）
+- 新增 `build-cli.yml`：`cli/*` tag → 三平台二进制 → GitHub Release
 - 上线管线补齐：`deploy-site.yml`（site/*）、`deploy-studio.yml`（studio/*），各配一次性域配置脚本 `scripts/configure-site-cdn.sh`、`configure-studio-cdn.sh`；site 与 studio 的 OSS 桶、CDN 域名、证书、DNS 已建好
 - site 入口一节改成「怎么用上它」：只讲访问与安装方式，去掉命令、路径、环境变量这类开发者信息
 - 主页域改挂主域 `create.cloud.quanttide.com`，撤下 `site.create.cloud.quanttide.com`

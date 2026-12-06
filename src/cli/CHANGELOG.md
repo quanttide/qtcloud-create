@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.0-alpha.2] - 2026-12-06
+
+### Added
+
+- 发布管线 `build-cli.yml`（`cli/*` tag → 三平台构建 → 二进制挂到 GitHub Release；配了 `CRATES_API_TOKEN` 时同时发 crates.io）
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 ### Added

@@ -41,17 +41,15 @@ func withCORS(next http.Handler) http.Handler {
 
 // newRouter 创建并配置所有路由，可单独测试。
 func newRouter(cfg *config.Config) (*http.ServeMux, error) {
-	path := cfg.StorePath()
-
-	tenants, err := store.New[domain.Tenant]("tenants", path)
+	tenants, err := newStore[domain.Tenant](cfg, "tenants")
 	if err != nil {
 		return nil, err
 	}
-	categories, err := store.New[domain.Category]("categories", path)
+	categories, err := newStore[domain.Category](cfg, "categories")
 	if err != nil {
 		return nil, err
 	}
-	creatives, err := store.New[domain.Creative]("creatives", path)
+	creatives, err := newStore[domain.Creative](cfg, "creatives")
 	if err != nil {
 		return nil, err
 	}
@@ -114,6 +112,23 @@ func newRouter(cfg *config.Config) (*http.ServeMux, error) {
 	})
 
 	return mux, nil
+}
+
+// newStore 按配置选后端：memory / local（落文件）/ oss（对象存储，生产用）。
+func newStore[T store.Namer](cfg *config.Config, table string) (*store.Store[T], error) {
+	if cfg.Store != "oss" {
+		return store.New[T](table, cfg.StorePath())
+	}
+	backend, err := store.NewOSS(store.OSSConfig{
+		Endpoint:        cfg.OSSEndpoint,
+		Bucket:          cfg.OSSBucket,
+		AccessKeyID:     cfg.OSSAccessKeyID,
+		AccessKeySecret: cfg.OSSAccessKeySecret,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return store.NewWithBackend[T](table, backend)
 }
 
 // mount 把一个资源的五个动作挂到 mux 上。
