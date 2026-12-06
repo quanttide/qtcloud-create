@@ -1,6 +1,6 @@
 [package]
 name = "qtcloud-create-cli"
-version = "0.1.0-alpha.2"
+version = "0.1.0-alpha.3"
 edition = "2021"
 description = "量潮创意云的命令行：读写内容服务的租户 / 类别 / 创意"
 license = "Apache-2.0"
