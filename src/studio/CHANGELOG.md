@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.0-alpha.3] - 2026-12-06
+
+### Changed
+
+- 线上页标题改为「量潮创意云 Studio」，描述与 manifest 名同步（原为工程名 `qtcloud_create_studio`）
+
 ## [0.1.0-alpha.2] - 2026-12-06
 
 ### Added
