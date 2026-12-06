@@ -1,8 +1,9 @@
-# 发布站点：推送 site/* tag 时构建 Vite 产品主页，上传 OSS 桶 qtcloud-create-site 并刷新 CDN。
+# 发布主页：推送 site/* tag 时构建 Vite 产品主页，上传 OSS 桶 qtcloud-create-site 并刷新 CDN。
+# 主页就是主域 create.cloud.quanttide.com——不另开 site 子域，产品首页挂在主域上。
 #
 # 对齐 qtclass / qtcloud-business 的 deploy-lite.yml 模式：
 #   site/* tag → Actions（npm ci + vite build，ossutil cp）→ OSS 桶（qtcloud-create-site，静态网站托管）
-#   → CDN（site.create.cloud.quanttide.com）→ 用户浏览器
+#   → CDN（create.cloud.quanttide.com，主页域）→ 用户浏览器
 #
 # 基础设施（桶、CDN 域名、私有回源三件套、DNS CNAME、证书）由本仓
 # scripts/configure-site-cdn.sh 一次性配置，续期由 acme.sh reloadcmd 自动重绑 CDN。
@@ -27,7 +28,7 @@ concurrency:
 env:
   OSS_BUCKET: qtcloud-create-site
   OSS_ENDPOINT: oss-cn-hangzhou.aliyuncs.com
-  CDN_DOMAIN: site.create.cloud.quanttide.com
+  CDN_DOMAIN: create.cloud.quanttide.com
 
 jobs:
   build-and-deploy:

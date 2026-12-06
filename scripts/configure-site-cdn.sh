@@ -1,5 +1,5 @@
 #!/bin/bash
-# 为 site.create.cloud.quanttide.com 配置 CDN（源站 OSS 桶 qtcloud-create-site）+ HTTPS 证书 + DNS CNAME。
+# 为主页 create.cloud.quanttide.com 配置 CDN（源站 OSS 桶 qtcloud-create-site）+ HTTPS 证书 + DNS CNAME。
 #
 # 对齐 qtcloud 的 configure-lite-cdn.sh 惯例：桶与网站托管用 ossutil 建，CDN 与证书走本脚本；
 # 发布见 .github/workflows/deploy-lite.yml。
@@ -11,7 +11,7 @@
 # 幂等：各步已存在则跳过，可重复执行。
 set -euo pipefail
 
-DOMAIN='site.create.cloud.quanttide.com'
+DOMAIN='create.cloud.quanttide.com'
 BUCKET='qtcloud-create-site'
 ALIYUN="$HOME/.local/bin/aliyun"
 CERT_DIR="$HOME/.acme.sh/${DOMAIN}_ecc"
@@ -50,11 +50,11 @@ echo "证书已绑定"
 
 echo "=== 4. DNS CNAME（已存在则跳过）==="
 # RRKeyWord 会误匹配前缀，需在结果里精确过滤 RR 且 Type=CNAME
-EXISTING=$("$ALIYUN" alidns DescribeDomainRecords --DomainName quanttide.com --RRKeyWord site.create.cloud 2>/dev/null | python3 -c "
+EXISTING=$("$ALIYUN" alidns DescribeDomainRecords --DomainName quanttide.com --RRKeyWord create.cloud 2>/dev/null | python3 -c "
 import sys, json
 try:
     recs = json.load(sys.stdin).get('DomainRecords', {}).get('Record', [])
-    print(len([r for r in recs if r.get('RR') == 'site.create.cloud' and r.get('Type') == 'CNAME']))
+    print(len([r for r in recs if r.get('RR') == 'create.cloud' and r.get('Type') == 'CNAME']))
 except Exception:
     print(0)
 ")
@@ -63,7 +63,7 @@ if [ "$EXISTING" -gt 0 ]; then
 else
   "$ALIYUN" alidns AddDomainRecord \
     --DomainName quanttide.com \
-    --RR site.create.cloud \
+    --RR create.cloud \
     --Type CNAME \
     --Value "${DOMAIN}.w.kunlunaq.com"
 fi

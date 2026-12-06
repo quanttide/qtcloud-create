@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.0-alpha.3] - 2026-12-06
+
+### Changed
+
+- 主页改挂主域 `create.cloud.quanttide.com`（原 `site.create.cloud.quanttide.com` 撤下）：产品首页就是主域首页，不另开 site 子域
+
 ## [0.1.0-alpha.2] - 2026-12-06
 
 ### Changed
