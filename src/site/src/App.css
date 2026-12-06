@@ -1,0 +1,152 @@
+:root {
+  --ink: #1f2328;
+  --ink-soft: #59636e;
+  --line: #d8dee4;
+  --bg: #ffffff;
+  --card: #f6f8fa;
+  --accent: #0969da;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 5rem;
+}
+
+/* 首屏：一句话 + 一个主行动 */
+.hero {
+  text-align: center;
+  padding-bottom: 3rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0.8rem 0 0;
+  font-size: 2.1rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.actions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.primary {
+  display: inline-block;
+  padding: 0.72rem 1.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: #0757b8;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+/* 两节：能做什么、从哪儿进 */
+section {
+  margin-top: 3.2rem;
+}
+
+section h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.entry {
+  padding: 1.2rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.card h3,
+.entry h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.card p,
+.entry p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.entryLink {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.entryCmd {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 3rem 1.1rem 3.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+}
