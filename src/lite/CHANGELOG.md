@@ -8,6 +8,7 @@
 
 ## [Unreleased]
 
+- 构建期接上内容服务（FC）：`VITE_API_BASE` 由发布流水线注入，页面取线上内容
 - 数据源接上 provider：新增 `provider.ts`（构建期 `VITE_API_BASE`）与 `content.ts`（provider 优先、静态载荷兜底），取数失败不白屏
 - 契约改名：交付单元 `Unit` → 创意 `Creative`（`models/creative.ts`、`data/creatives/`、`pages/Creative.tsx`），接口路径 `/creatives`
 - 下架原始漫画八页（`public/works/` 整目录删除），上架交付单元的文档：租户 → 类别 → 交付单元三级，契约换成 `models/category.ts`、`models/unit.ts`（含 Document / Section），页面由 `pages/Comic.tsx` 换成 `pages/Unit.tsx`
