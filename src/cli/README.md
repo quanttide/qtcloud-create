@@ -10,7 +10,7 @@ cargo install --path .
 
 ## 用法
 
-基址默认 `http://localhost:8080`，用 `QTCLOUD_CREATE_API_BASE` 或 `--base` 覆盖。
+基址默认正式 API `https://api.quanttide.com/qtcloud-create`（经 API 网关到内容服务）；本地调试用 `QTCLOUD_CREATE_API_BASE` 或 `--base` 指向 `http://localhost:8080`。
 
 ```bash
 # 看：三级内容全表
@@ -28,12 +28,9 @@ qtcloud-create api put creatives vibe-coding ./vibe-coding.json
 qtcloud-create api delete creatives vibe-coding
 ```
 
-对着本机 provider 走一遍：
+对着正式 API 走一遍（不用起服务）：
 
 ```bash
-# 另开一个终端起服务
-cd ../provider && go run ./cmd/server
-
 # 传、看、删
 qtcloud-create api put creatives vibe-coding ./vibe-coding.json
 qtcloud-create api list creatives

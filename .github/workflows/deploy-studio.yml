@@ -7,7 +7,7 @@
 # 基础设施（桶、网站托管、CDN 域名、私有回源三件套、DNS CNAME、证书）由本仓
 # scripts/configure-studio-cdn.sh 一次性配置，续期由 acme.sh reloadcmd 自动重绑 CDN。
 #
-# 内容服务基址：操作台读写 provider，构建时以 --dart-define=API_BASE 注入（FC 的 HTTP 触发器地址）。
+# 内容服务基址：操作台读写 provider，构建时以 --dart-define=API_BASE 注入（正式 API，经网关到 FC）。
 #
 # 所需 GitHub secrets（org / repo 级）：
 #   - ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET：RAM 用户 AccessKey（OSS 上传 + CDN 刷新）
@@ -48,7 +48,7 @@ jobs:
 
       - name: Build
         working-directory: src/studio
-        run: flutter build web --release --dart-define=API_BASE=https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run
+        run: flutter build web --release --dart-define=API_BASE=https://api.quanttide.com/qtcloud-create
 
       - name: Setup ossutil
         uses: manyuanrong/setup-ossutil@v3.0

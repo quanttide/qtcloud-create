@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.0-alpha.3] - 2026-12-06
+
+### Changed
+
+- 默认基址改为正式 API `https://api.quanttide.com/qtcloud-create`（经 API 网关到内容服务）；本地调试用 `QTCLOUD_CREATE_API_BASE` 覆盖
+
 ## [0.1.0-alpha.2] - 2026-12-06
 
 ### Added

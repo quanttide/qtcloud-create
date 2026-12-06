@@ -51,8 +51,8 @@ jobs:
       - name: Build
         working-directory: src/lite
         env:
-          # 内容取自内容服务（FC）；取不到时页面退回仓内静态载荷
-          VITE_API_BASE: https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run
+          # 内容取自正式 API（api.quanttide.com/qtcloud-create，经 API 网关到 FC）；取不到时退回仓内静态载荷
+          VITE_API_BASE: https://api.quanttide.com/qtcloud-create
         run: npm run build
 
       - name: Setup ossutil

@@ -41,6 +41,10 @@ go run ./cmd/seed -base http://localhost:8080 -dir ./seed
 
 名字即 id，与档案仓的目录同名。CORS 全放行——Lite 与服务不同源，前端直接取数。
 
+## 正式入口
+
+公网经 API 网关统一入口：`https://api.quanttide.com/qtcloud-create`（路径前缀 `/qtcloud-create` → 本服务的 `/tenants`、`/categories`、`/creatives`）。网关 API 定义在 quanttide-platform 的 `scripts/api-gateway/deploy.sh`。
+
 ## 测试
 
 ```bash

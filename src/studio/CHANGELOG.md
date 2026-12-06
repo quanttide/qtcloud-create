@@ -4,7 +4,7 @@
 
 ### Changed
 
-- 构建期注入内容服务地址（FC HTTP 触发器），线上操作台可读内容、可提交
+- 构建期注入正式 API 地址（`https://api.quanttide.com/qtcloud-create`，经网关到内容服务），线上操作台可读内容、可提交
 
 ## [0.1.0-alpha.3] - 2026-12-06
 
