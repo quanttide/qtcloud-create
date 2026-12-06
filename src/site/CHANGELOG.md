@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [0.1.0-alpha.2] - 2026-12-06
+
+### Changed
+
+- 入口一节改成「怎么用上它」：网页版（打开就用）、桌面操作台与命令行版（随发版提供安装包）——不再出现 `flutter run`、`cargo install`、API 路径这类开发者信息
+
+### Added
+
+- 发布管线 `deploy-site.yml`（`site/*` tag → OSS 桶 `qtcloud-create-site` → CDN `site.create.cloud.quanttide.com`）与一次性域配置脚本 `scripts/configure-site-cdn.sh`
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 ### Added

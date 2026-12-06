@@ -25,25 +25,20 @@ const features = [
 
 const entries = [
   {
-    name: 'Lite',
-    what: '在线看一条创意',
-    action: '打开展示站 →',
+    name: '网页版',
+    what: '浏览器打开就能看，不用安装、不用注册。',
+    action: '打开 →',
     href: LITE_URL,
   },
   {
-    name: 'Studio',
-    what: '本地起操作台',
-    action: 'flutter run -d chrome',
+    name: '桌面操作台',
+    what: '在自己的电脑上改内容、改完直接提交。',
+    action: '随发版提供安装包',
   },
   {
-    name: 'CLI',
-    what: '命令行读写',
-    action: 'cargo install --path src/cli',
-  },
-  {
-    name: 'Provider',
-    what: '内容服务接口',
-    action: 'GET /creatives',
+    name: '命令行版',
+    what: '批量读写内容，适合把整理好的东西一次推上去。',
+    action: '随发版提供安装包',
   },
 ]
 
@@ -77,7 +72,7 @@ export default function App() {
       </section>
 
       <section className="entries">
-        <h2>从哪儿进</h2>
+        <h2>怎么用上它</h2>
         <ul className="grid">
           {entries.map((entry) => (
             <li key={entry.name} className="entry">

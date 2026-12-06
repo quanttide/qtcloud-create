@@ -19,12 +19,16 @@ describe('产品主页', () => {
     }
   })
 
-  it('入口给到 Lite 链接与其余入口的启动方式', () => {
+  it('给的是访问与安装方式，不是开发者做法', () => {
     render(<App />)
-    expect(screen.getByRole('link', { name: /打开展示站/ })).toBeInTheDocument()
-    expect(screen.getByText('flutter run -d chrome')).toBeInTheDocument()
-    expect(screen.getByText('cargo install --path src/cli')).toBeInTheDocument()
-    expect(screen.getByText('GET /creatives')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '怎么用上它' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /打开/ })).toHaveAttribute(
+      'href',
+      'https://lite.create.cloud.quanttide.com/',
+    )
+    expect(screen.getAllByText('随发版提供安装包')).toHaveLength(2)
+    // 不出现命令、路径、环境变量这类开发者信息
+    expect(screen.queryByText(/flutter run|cargo install|GET \/|npm|--dart-define/)).toBeNull()
   })
 
   it('不摆版本号之类的开发侧信息', () => {

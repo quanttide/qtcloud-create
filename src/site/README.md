@@ -26,4 +26,4 @@ npm run build    # 产物在 dist/，发布时上传 OSS
 
 ## 发布
 
-与同仓 Lite 一样走 OSS + CDN，但站点桶与管线尚未建立；建好后按惯例由 `site/*` tag 触发构建与上传。
+推送 `site/*` tag 触发 [deploy-site.yml](../../.github/workflows/deploy-site.yml)：构建 → 上传 OSS 桶 `qtcloud-create-site` → 刷新 CDN `site.create.cloud.quanttide.com`。域名与证书由 `../../scripts/configure-site-cdn.sh` 一次性配置。

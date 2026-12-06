@@ -12,7 +12,11 @@
 | `src/provider` | 内容服务端（Go）：租户 → 类别 → 创意三级内容的读接口与上传通道，Lite 由它取数 |
 | `src/cli` | 命令行（Rust）：对着 provider 做 list / get / put / delete，改内容走这条路 |
 | `.github/workflows/deploy-lite.yml` | 发布 Lite：`lite/*` tag → 构建 → OSS 桶 `qtcloud-create-lite` → CDN `lite.create.cloud.quanttide.com` |
-| `scripts/configure-lite-cdn.sh` | 站点基础设施一次性配置（CDN 域名、私有回源三件套、证书、DNS），幂等可重跑 |
+| `.github/workflows/deploy-site.yml` | 发布站点：`site/*` tag → 构建 → OSS 桶 `qtcloud-create-site` → CDN `site.create.cloud.quanttide.com` |
+| `.github/workflows/deploy-studio.yml` | 发布操作台：`studio/*` tag → Flutter Web 构建 → OSS 桶 `qtcloud-create-studio` → CDN `studio.create.cloud.quanttide.com` |
+| `scripts/configure-lite-cdn.sh` | Lite 站点基础设施一次性配置（CDN 域名、私有回源三件套、证书、DNS），幂等可重跑 |
+| `scripts/configure-site-cdn.sh` | 站点（产品主页）的同款配置 |
+| `scripts/configure-studio-cdn.sh` | 操作台（Flutter Web）的同款配置 |
 | `docs/intro` | 是什么：定位、三级结构、边界 |
 | `docs/user-guide` | 怎么用：操作与约定 |
 | `docs/dev-guide` | 怎么开发：架构原则与加功能的判断 |

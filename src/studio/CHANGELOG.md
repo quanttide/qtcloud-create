@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.0-alpha.2] - 2026-12-06
+
+### Added
+
+- 发布管线 `deploy-studio.yml`（`studio/*` tag → Flutter Web 构建 → OSS 桶 `qtcloud-create-studio` → CDN `studio.create.cloud.quanttide.com`）与一次性域配置脚本 `scripts/configure-studio-cdn.sh`
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 ### Added

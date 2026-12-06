@@ -8,6 +8,8 @@
 
 ---
 
+- 上线管线补齐：`deploy-site.yml`（site/*）、`deploy-studio.yml`（studio/*），各配一次性域配置脚本 `scripts/configure-site-cdn.sh`、`configure-studio-cdn.sh`；site 与 studio 的 OSS 桶、CDN 域名、证书、DNS 已建好
+- site 入口一节改成「怎么用上它」：只讲访问与安装方式，去掉命令、路径、环境变量这类开发者信息
 - 新增 `src/site`（React + TypeScript + Vite）：产品主页——首屏一句话与主行动、功能四张卡、Lite / Studio / CLI / Provider 四个入口
 - 新增 `src/studio`（Flutter）：一条创意的操作台——左栏改文档、右栏即时预览、提交走 `PUT /creatives/{name}`；文档 Markdown 约定与解析当场报错
 - 新增 `src/cli`（Rust，`qtcloud-create`）：`api` 子命令 list / get / put / delete，接入 provider 三条资源路径，退出码 0 跑通 / 1 请求失败 / 2 用法错
