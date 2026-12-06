@@ -4,9 +4,9 @@ import { selectTenants, tenants, getTenant } from './tenant'
 describe('租户契约与内容', () => {
   it('载荷文件名与 name 对不上时被过滤', () => {
     const sample = {
-      '/data/tenants/quanttide-founder.ts': {
-        name: 'quanttide-founder',
-        title: '创始人个人',
+      '/data/tenants/quanttide-tech.ts': {
+        name: 'quanttide-tech',
+        title: '量潮科技',
         description: '示例',
       },
       '/data/tenants/mismatch.ts': {
@@ -15,12 +15,12 @@ describe('租户契约与内容', () => {
         description: '文件名与 name 不一致',
       },
     }
-    expect(selectTenants(sample).map((tenant) => tenant.name)).toEqual(['quanttide-founder'])
+    expect(selectTenants(sample).map((tenant) => tenant.name)).toEqual(['quanttide-tech'])
   })
 
-  it('创始人租户在库', () => {
-    expect(tenants.map((tenant) => tenant.name)).toEqual(['quanttide-founder'])
-    expect(getTenant('quanttide-founder')?.title).toBe('创始人个人')
-    expect(getTenant('quanttide-tech')).toBeUndefined()
+  it('科技租户在库', () => {
+    expect(tenants.map((tenant) => tenant.name)).toEqual(['quanttide-tech'])
+    expect(getTenant('quanttide-tech')?.title).toBe('量潮科技')
+    expect(getTenant('quanttide-founder')).toBeUndefined()
   })
 })

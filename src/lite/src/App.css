@@ -39,50 +39,74 @@
   flex: 1;
 }
 
-/* 展示页：原始漫画竖排直出，页尾接「关于」 */
-.comic {
+/* 展示页：交付单元的文档竖排直出 */
+.unit {
   padding-top: 0.9rem;
   max-width: 44rem;
   margin: 0 auto;
 }
 
-.comicHead p {
+.unitHead p {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
 }
 
-.comicHead h2 {
+.unitHead h2 {
   margin: 0.15rem 0 0;
   font-size: 1.3rem;
 }
 
-.comicMeta {
+.unitMeta {
   margin: 0.5rem 0 0;
   color: var(--ink-soft);
   font-size: 0.9rem;
   line-height: 1.6;
 }
 
-.comicPage {
-  margin: 1.3rem 0 0;
-}
-
-.comicPage img {
-  display: block;
-  width: 100%;
-  height: auto;
+.unitDoc {
+  margin: 1.6rem 0 0;
+  padding: 1rem 1.1rem 1.2rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
 
-.comicPage figcaption {
-  margin: 0.45rem 0 0;
-  font-size: 0.8rem;
+.unitDocTitle {
+  margin: 0;
+  font-size: 1.12rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+.unitSection {
+  margin: 1rem 0 0;
+}
+
+.unitSectionHead {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
-  text-align: center;
+  font-weight: 600;
+}
+
+.unitSection p {
+  margin: 0.45rem 0 0;
+  line-height: 1.75;
+  font-size: 0.98rem;
+}
+
+.unitSection ul,
+.unitSection ol {
+  margin: 0.3rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.unitSection li {
+  margin: 0.35rem 0;
+  line-height: 1.7;
+  font-size: 0.98rem;
 }
 
 .liteEmpty {
