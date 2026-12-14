@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [0.1.0-alpha.3] - 2026-12-14
+
+### 修复
+
+- 健康检查路径统一为 `GET /healthz`（原 `/health`）。
+- 重新部署换新 OSS 凭证：线上实例启动即退出（`CAExited`），根因是函数环境变量里留的是已轮换的旧 AK，OSS store 初始化失败后 `log.Fatalf` 直接结束进程。
+
 ## [0.1.0-alpha.2] - 2026-12-06
 
 ### Added
